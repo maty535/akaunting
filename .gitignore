@@ -13,3 +13,13 @@ robots.txt
 _ide_helper.php
 .phpstorm.meta.php
 /storage/debugbar/*
+/vendor/*
+/html/vendor/*
+/resources/views/vendor/*
+2026-02-20-accounting.tgz
+*~
+/storage/*
+html/composer-setup.php
+html/composer.json
+html/composer.lock
+html/composer.phar

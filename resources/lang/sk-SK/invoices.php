@@ -31,6 +31,7 @@ return [
     'mark_paid'         => 'Zmeniť na zaplatené',
     'mark_sent'         => 'Zmeniť na odoslané',
     'download_pdf'      => 'Stiahnuť PDF',
+    'download_ubl'      => 'Stiahnuť UBL XML',
     'send_mail'         => 'Odoslať e-mail',
     'send_reminder'     => 'Odoslať upozornenie na splatnosť',
     'all_invoices'      => 'Prihláste sa pre zobrazenie všetkých faktúr',

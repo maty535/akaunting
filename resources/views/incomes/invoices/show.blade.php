@@ -397,6 +397,7 @@
                             @endif
                             <li class="divider"></li>
                             <li><a href="{{ url('incomes/invoices/' . $invoice->id . '/pdf') }}">{{ trans('invoices.download_pdf') }}</a></li>
+                            <li><a href="{{ url('incomes/invoices/' . $invoice->id . '/ubl') }}">{{ trans('invoices.download_ubl') }}</a></li>
                             @permission('delete-incomes-invoices')
                             @if(!$invoice->reconciled)
                             <li class="divider"></li>

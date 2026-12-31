@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    container_name: laravel-app
+    volumes:
+      - .:/var/www
+    # Toto pridaj, aby kontajner videl tvoj localhost pod menom 'host.docker.internal'
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - laravel-net
+
+  webserver:
+    image: nginx:alpine
+    container_name: laravel-webserver
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www
+      - ./vhost.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - laravel-net
+
+networks:
+  laravel-net:
+    driver: bridge

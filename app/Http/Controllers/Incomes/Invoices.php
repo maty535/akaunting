@@ -37,6 +37,7 @@ use App\Traits\Uploads;
 use App\Utilities\Import;
 use App\Utilities\ImportFile;
 use App\Utilities\Modules;
+use App\Utilities\UblInvoice;
 use Date;
 use File;
 use Image;
@@ -524,6 +525,29 @@ class Invoices extends Controller
         #$file_name = 'invoice_'.time().'.pdf';
 
         return $pdf->download($file_name);
+    }
+
+    /**
+     * Download UBL XML (Peppol BIS 3.0) of the given invoice.
+     *
+     * @param  Invoice $invoice
+     *
+     * @return Response
+     */
+    public function ublInvoice(Invoice $invoice)
+    {
+        $xml = (new UblInvoice())->generate($invoice);
+
+        $number = preg_replace('/[^A-Za-z0-9._-]/', '-', (string) $invoice->invoice_number);
+        $number = preg_replace('/-+/', '-', $number);
+        $number = str_replace('..', '.', $number);
+        $number = trim(substr($number, 0, 80), '.-_');
+        $suffix = $number !== '' ? $number : ($invoice->id ?: 'document');
+
+        return response($xml, 200, [
+            'Content-Type'        => 'application/xml; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="ubl-' . $suffix . '.xml"',
+        ]);
     }
 
     /**

@@ -16,13 +16,13 @@
         "barryvdh/laravel-dompdf": "0.*",
         "barryvdh/laravel-ide-helper": "2.3.*",
         "bkwld/cloner": "3.2.*",
-        "consoletvs/charts": "4.6.*",
+        "consoletvs/charts": "4.6",
         "dingo/api": "1.0.0-beta8",
         "doctrine/dbal": "2.5.*",
         "fideloper/proxy": "3.3.*",
         "guzzlehttp/guzzle": "6.3.*",
         "intervention/image": "2.3.*",
-        "jenssegers/date": "3.3.*",
+        "jenssegers/date": "3.5.*",
         "kyslik/column-sortable": "5.4.*",
         "laracasts/flash": "3.0.*",
         "laravel/framework": "5.4.*",
@@ -35,12 +35,14 @@
         "santigarcor/laratrust": "4.0.*",
         "simshaun/recurr": "3.0.*",
         "sofa/eloquence": "5.4.*",
-        "tucker-eric/eloquentfilter": "1.1.*"
+        "tucker-eric/eloquentfilter": "1.1.*",
+        "nesbot/carbon": "1.39.*"
     },
     "require-dev": {
         "fzaninotto/faker": "1.8.*",
         "phpunit/phpunit": "5.7.*",
-        "barryvdh/laravel-debugbar": "^3.5"
+        "barryvdh/laravel-debugbar": "*"
+        
     },
     "autoload": {
         "classmap": [
@@ -91,6 +93,12 @@
         ]
     },
     "config": {
-        "preferred-install": "dist"
+        "preferred-install": "dist",
+        "allow-plugins": {
+            "kylekatarnls/update-helper": true
+        },
+        "audit": {
+            "block-insecure": false
+        }
     }
 }

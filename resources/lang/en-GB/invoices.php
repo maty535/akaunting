@@ -31,6 +31,7 @@ return [
     'mark_paid'         => 'Mark Paid',
     'mark_sent'         => 'Mark Sent',
     'download_pdf'      => 'Download PDF',
+    'download_ubl'      => 'Download UBL XML',
     'send_mail'         => 'Send Email',
     'send_reminder'     => 'Send reminder due date.',
     'all_invoices'      => 'Login to view all invoices',
