@@ -132,6 +132,9 @@ class InvoiceItem extends Model
         $this->attributes['tax'] = (double) $value;
     }
 
+
+    // app/Models/InvoiceItem.php (alebo Sales/InvoiceItem.php)
+
     public function onCloning($src, $child = null)
     {
         // Získame aktuálny rok a mesiac vo formáte YYYY/MM
@@ -155,4 +158,5 @@ class InvoiceItem extends Model
         //    $this->description = preg_replace($pattern, $replacement, $this->description);
         // }
     }
+
 }

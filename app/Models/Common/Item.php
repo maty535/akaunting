@@ -64,7 +64,7 @@ class Item extends Model
 
     public function invoice_items()
     {
-        return $this->hasMany('App\Models\Income\InvoiceItem');
+        return $this->hasMany('App\Models\Income\InvoiceItem')->whereNull('deleted_at');
     }
 
     /**

@@ -251,8 +251,14 @@
                     src='data:image/png;base64,
                      {{$invoice->getPayBySquare(setting("general.company_bank_iban"), setting("general.company_name"))}}'/>
                 </td>
-                <td lign="right"><img src="<?php echo
-                e(asset('public/img/stamp-'.str_replace(' ', '', setting('general.company_number')).'.png'));?>" width="150" height="100" align="right" /></td></tr>
+                <td align="right">
+                <?php
+                    $stampPath = 'public/img/stamp-' . str_replace(' ', '', setting('general.company_number')) . '.png';
+                    if (file_exists(base_path($stampPath))):
+                ?>
+                    <img src="<?php echo e(asset($stampPath)); ?>" width="150" height="100" align="right" />
+                <?php endif; ?>
+            </td></tr>
             </table>
             @stack('signature_input_end')
     </div>

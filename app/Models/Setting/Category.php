@@ -24,22 +24,22 @@ class Category extends Model
 
     public function bills()
     {
-        return $this->hasMany('App\Models\Expense\Bill');
+        return $this->hasMany('App\Models\Expense\Bill')->whereNull('deleted_at');
     }
 
     public function invoices()
     {
-        return $this->hasMany('App\Models\Income\Invoice');
+        return $this->hasMany('App\Models\Income\Invoice')->whereNull('deleted_at');
     }
 
     public function items()
     {
-        return $this->hasMany('App\Models\Common\Item');
+        return $this->hasMany('App\Models\Common\Item')->whereNull('deleted_at');
     }
 
     public function payments()
     {
-        return $this->hasMany('App\Models\Expense\Payment');
+        return $this->hasMany('App\Models\Expense\Payment')->whereNull('deleted_at');
     }
 
     public function revenues()

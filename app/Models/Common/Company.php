@@ -38,7 +38,7 @@ class Company extends Eloquent
 
     public function bill_items()
     {
-        return $this->hasMany('App\Models\Expense\BillItem');
+        return $this->hasMany('App\Models\Expense\BillItem')->whereNull('deleted_at');
     }
 
     public function bill_payments()
@@ -53,7 +53,7 @@ class Company extends Eloquent
 
     public function bills()
     {
-        return $this->hasMany('App\Models\Expense\Bill');
+        return $this->hasMany('App\Models\Expense\Bill')->whereNull('deleted_at');
     }
 
     public function categories()
@@ -78,12 +78,12 @@ class Company extends Eloquent
 
     public function invoice_items()
     {
-        return $this->hasMany('App\Models\Income\InvoiceItem');
+        return $this->hasMany('App\Models\Income\InvoiceItem')->whereNull('deleted_at');
     }
 
     public function invoice_payments()
     {
-        return $this->hasMany('App\Models\Income\InvoicePayment');
+        return $this->hasMany('App\Models\Income\InvoicePayment')->whereNull('deleted_at');;
     }
 
     public function invoice_statuses()
@@ -93,12 +93,12 @@ class Company extends Eloquent
 
     public function invoices()
     {
-        return $this->hasMany('App\Models\Income\Invoice');
+        return $this->hasMany('App\Models\Income\Invoice')->whereNull('deleted_at');
     }
 
     public function items()
     {
-        return $this->hasMany('App\Models\Common\Item');
+        return $this->hasMany('App\Models\Common\Item')->whereNull('deleted_at');
     }
 
     public function payments()

@@ -33,6 +33,7 @@
             <table class="table table-striped table-hover" id="tbl-customers">
                 <thead>
                     <tr>
+                        
                         <th class="col-md-3">@sortablelink('name', trans('general.name'))</th>
                         <th class="col-md-3 hidden-xs">@sortablelink('email', trans('general.email'))</th>
                         <th class="col-md-2">@sortablelink('phone', trans('general.phone'))</th>

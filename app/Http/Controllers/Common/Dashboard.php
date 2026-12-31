@@ -263,7 +263,7 @@ class Dashboard extends Controller
 
     private function calculateAmounts()
     {
-        $incomes_amount = $open_invoice = $overdue_invoice = 0;
+        $incomes_amount  = $open_invoice = $overdue_invoice = 0;
         $expenses_amount = $open_bill = $overdue_bill = 0;
 
         // Get categories
@@ -288,7 +288,7 @@ class Dashboard extends Controller
                             list($paid, $open, $overdue) =
                             $this->calculateInvoiceBillTotals($invoice,'invoice');
 
-                            $incomes_amount += $paid; $open_invoice += $open;
+                            $incomes_amount  += $paid; $open_invoice += $open;
                             $overdue_invoice += $overdue;
 
                             $amount += $paid; 

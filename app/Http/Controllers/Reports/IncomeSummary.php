@@ -84,7 +84,7 @@ class IncomeSummary extends Controller
         switch ($status) {
             case 'paid':
                 // Invoices
-                $invoices = InvoicePayment::monthsOfYear('paid_at')->account(request('accounts'))->get();
+                $invoices = InvoicePayment::monthsOfYear('paid_at')->whereNull('deleted_at')->account(request('accounts'))->get();
                 $this->setAmount($incomes_graph, $totals, $incomes, $invoices, 'invoice', 'paid_at');
 
                 // Revenues
@@ -92,7 +92,7 @@ class IncomeSummary extends Controller
                 break;
             case 'upcoming':
                 // Invoices
-                $invoices = Invoice::accrued()->monthsOfYear('due_at')->customer(request('customers'))->get();
+                $invoices = Invoice::accrued()->whereNull('deleted_at')->monthsOfYear('due_at')->customer(request('customers'))->get();
                 Recurring::reflect($invoices, 'invoice', 'invoiced_at', $status);
                 $this->setAmount($incomes_graph, $totals, $incomes, $invoices, 'invoice', 'due_at');
 
@@ -102,7 +102,7 @@ class IncomeSummary extends Controller
                 break;
             default:
                 // Invoices
-                $invoices = Invoice::accrued()->monthsOfYear('invoiced_at')->customer(request('customers'))->get();
+                $invoices = Invoice::accrued()->whereNull('deleted_at')->monthsOfYear('invoiced_at')->customer(request('customers'))->get();
                 Recurring::reflect($invoices, 'invoice', 'invoiced_at', $status);
                 $this->setAmount($incomes_graph, $totals, $incomes, $invoices, 'invoice', 'invoiced_at');
 
@@ -182,10 +182,13 @@ class IncomeSummary extends Controller
             $month = Date::parse($item->$date_field)->format('F');
             $month_year = Date::parse($item->$date_field)->format('F-Y');
 
-            if (!isset($incomes[$item->category_id]) || !isset($incomes[$item->category_id][$month]) || !isset($graph[$month_year])) {
+            if (
+                !isset($incomes[$item->category_id]) || !isset($incomes[$item->category_id][$month]) || !isset($graph[$month_year])) {
                 continue;
             }
-
+            
+            $amount = 0.0;
+            
             $amount = $item->getConvertedAmount();
 
             // Forecasting
